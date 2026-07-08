@@ -1,0 +1,19 @@
+[Unit]
+Description=汽车维修助手 API (Multi-Worker)
+After=network.target
+
+[Service]
+Type=simple
+User=ecs-user
+WorkingDirectory=/data/new-task
+Environment=PYTHONUNBUFFERED=1
+Environment=PYTHONPATH=/data/new-task
+ExecStart=/home/ecs-user/.local/bin/uvicorn run_orchestrator4:app --host 0.0.0.0 --port 6006 --workers 40
+Restart=always
+RestartSec=5
+StandardOutput=journal
+StandardError=journal
+LimitNOFILE=65536
+
+[Install]
+WantedBy=multi-user.target
